@@ -1,0 +1,25 @@
+.mapSection {
+  margin-top: 35px;
+}
+
+.mapSection h2 {
+  margin-bottom: 8px;
+}
+
+.mapSection p {
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.map {
+  height: 350px;
+  width: 100%;
+  border-radius: 18px;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .map {
+    height: 260px;
+  }
+}

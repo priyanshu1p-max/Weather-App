@@ -1,0 +1,72 @@
+.chartSection {
+  margin: 35px 0;
+  color: white;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.heading p {
+  color: #93c5fd;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.heading h2 {
+  font-size: 25px;
+}
+
+.heading span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.chartCard {
+  padding: 25px 15px;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  background: #ffffff10;
+  backdrop-filter: blur(15px);
+}
+
+:global(.light) .chartCard {
+  background: #ffffffb3;
+  border-color: #cbd5e1;
+}
+
+@media (max-width: 500px) {
+  .heading h2 {
+    font-size: 21px;
+  }
+
+  .chartCard {
+    padding: 15px 5px;
+  }
+}
+:global(.light) .chartSection {
+  color: #172554;
+}
+
+:global(.light) .heading p {
+  color: #2563eb;
+}
+
+:global(.light) .heading h2 {
+  color: #172554;
+}
+
+:global(.light) .heading span {
+  color: #475569;
+}
+
+:global(.light) .chartCard {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgba(100, 116, 139, 0.10);
+}

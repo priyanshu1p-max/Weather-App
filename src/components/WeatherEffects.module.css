@@ -1,0 +1,207 @@
+.effects {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Rain animation */
+.rainLayer,
+.snowLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.raindrop {
+  position: absolute;
+  top: -30px;
+  width: 2px;
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(186, 230, 253, 0.95)
+  );
+  border-radius: 50%;
+  animation-name: rainFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rainFall {
+  from {
+    transform: translateY(-30px);
+  }
+
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* Snow animation */
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: #ffffff;
+  opacity: 0.9;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate(0, -30px) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(35px, 50vh) rotate(180deg);
+  }
+
+  100% {
+    transform: translate(-25px, 110vh) rotate(360deg);
+  }
+}
+
+/* Moving clouds */
+.cloudOne,
+.cloudTwo,
+.cloudThree {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 100px;
+  animation: cloudFloat 18s linear infinite;
+}
+
+.cloudOne {
+  top: 10%;
+  left: -120px;
+}
+
+.cloudTwo {
+  top: 40%;
+  left: -180px;
+  font-size: 140px;
+  animation-duration: 28s;
+}
+
+.cloudThree {
+  top: 70%;
+  left: -100px;
+  font-size: 80px;
+  animation-duration: 23s;
+}
+
+@keyframes cloudFloat {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+/* Sunny background */
+.sunGlow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: -130px;
+  right: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.42), rgba(250, 204, 21, 0) 68%);
+  animation: sunPulse 5s ease-in-out infinite;
+}
+
+.sunRays {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -110px;
+  top: -110px;
+  border-radius: 50%;
+  border: 2px solid rgba(254, 240, 138, 0.12);
+  box-shadow:
+    0 0 0 28px rgba(254, 240, 138, 0.06),
+    0 0 0 56px rgba(254, 240, 138, 0.04),
+    0 0 0 84px rgba(254, 240, 138, 0.025);
+  animation: sunPulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+  50% { transform: scale(1.12); opacity: 0.7; }
+}
+
+/* Storm lightning */
+.stormLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.lightningOne,
+.lightningTwo {
+  position: absolute;
+  color: rgba(224, 242, 254, 0.95);
+  font-size: 70px;
+  line-height: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 16px rgba(186, 230, 253, 0.9));
+  animation: lightning 7s infinite;
+}
+
+.lightningOne {
+  top: 12%;
+  left: 25%;
+  transform: rotate(12deg);
+}
+
+.lightningTwo {
+  top: 35%;
+  right: 18%;
+  transform: rotate(18deg) scale(0.75);
+  animation-delay: 3.4s;
+}
+
+@keyframes lightning {
+  0%, 89%, 92%, 100% { opacity: 0; }
+  90%, 91% { opacity: 1; }
+}
+
+/* Make fog and clouds more visible in both themes */
+.fogLayer,
+.cloudOne,
+.cloudTwo,
+.cloudThree {
+  text-shadow: 0 0 18px rgba(226, 232, 240, 0.12);
+}
+
+.light .rainLayer,
+.light .snowLayer {
+  opacity: 0.55;
+}
+
+.light .cloudOne,
+.light .cloudTwo,
+.light .cloudThree {
+  color: rgba(71, 85, 105, 0.12);
+}
+
+.light .sunGlow {
+  opacity: 0.65;
+}
+
+.light .lightningOne,
+.light .lightningTwo {
+  color: #2563eb;
+  filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effects * {
+    animation: none !important;
+  }
+}
